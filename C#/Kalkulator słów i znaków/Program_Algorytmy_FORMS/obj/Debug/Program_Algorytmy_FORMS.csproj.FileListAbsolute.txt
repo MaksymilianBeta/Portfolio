@@ -1,0 +1,11 @@
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\bin\Debug\Program_Algorytmy_FORMS.exe.config
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\bin\Debug\Program_Algorytmy_FORMS.exe
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\bin\Debug\Program_Algorytmy_FORMS.pdb
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.csproj.AssemblyReference.cache
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.Form1.resources
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.Properties.Resources.resources
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.csproj.GenerateResource.cache
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.csproj.CoreCompileInputs.cache
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.exe
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.pdb
+C:\Users\maxxb\source\repos\Program_Algorytmy_FORMS\Program_Algorytmy_FORMS\obj\Debug\Program_Algorytmy_FORMS.exe.config

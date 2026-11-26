@@ -1,0 +1,11 @@
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.csproj.AssemblyReference.cache
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy_po2.Form1.resources
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy_po2.Properties.Resources.resources
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.csproj.GenerateResource.cache
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.csproj.CoreCompileInputs.cache
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\bin\Debug\pojazdy po2.exe.config
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\bin\Debug\pojazdy po2.exe
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\bin\Debug\pojazdy po2.pdb
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.exe
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.pdb
+C:\Users\maxxb\source\repos\pojazdy po2\pojazdy po2\obj\Debug\pojazdy po2.exe.config

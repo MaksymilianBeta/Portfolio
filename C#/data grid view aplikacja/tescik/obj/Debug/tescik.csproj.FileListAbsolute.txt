@@ -1,0 +1,11 @@
+C:\Users\maxxb\source\repos\tescik\tescik\bin\Debug\tescik.exe.config
+C:\Users\maxxb\source\repos\tescik\tescik\bin\Debug\tescik.exe
+C:\Users\maxxb\source\repos\tescik\tescik\bin\Debug\tescik.pdb
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.csproj.AssemblyReference.cache
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.Form1.resources
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.Properties.Resources.resources
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.csproj.GenerateResource.cache
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.csproj.CoreCompileInputs.cache
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.exe
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.pdb
+C:\Users\maxxb\source\repos\tescik\tescik\obj\Debug\tescik.exe.config

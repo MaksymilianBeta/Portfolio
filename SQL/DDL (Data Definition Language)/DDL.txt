@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS FleetMonitoringDB;
+USE FleetMonitoringDB;
+
+CREATE TABLE Operators (
+    operator_id INT PRIMARY KEY AUTO_INCREMENT,
+    company_name VARCHAR(100) NOT NULL,
+    country VARCHAR(50) NOT NULL,
+    contact_email VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Vessels (
+    vessel_id INT PRIMARY KEY AUTO_INCREMENT,
+    imo_number VARCHAR(10) UNIQUE NOT NULL,
+    vessel_name VARCHAR(100) NOT NULL,
+    vessel_type VARCHAR(50) NOT NULL,
+    build_year INT CHECK (build_year >= 1980),
+    operator_id INT NOT NULL,
+    CONSTRAINT fk_vessel_operator 
+        FOREIGN KEY (operator_id) REFERENCES Operators(operator_id)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE TelemetryLogs (
+    log_id INT PRIMARY KEY AUTO_INCREMENT,
+    vessel_id INT NOT NULL,
+    recorded_at DATETIME NOT NULL,
+    speed_knots DECIMAL(4, 1) CHECK (speed_knots >= 0),
+    fuel_consumption_lph DECIMAL(6, 2) CHECK (fuel_consumption_lph >= 0),
+    engine_status VARCHAR(20) DEFAULT 'NORMAL',
+    CONSTRAINT fk_log_vessel 
+        FOREIGN KEY (vessel_id) REFERENCES Vessels(vessel_id)
+        ON DELETE CASCADE
+);
+
+ALTER TABLE Vessels
+ADD COLUMN is_active BOOLEAN DEFAULT TRUE;
+
+CREATE INDEX idx_telemetry_recorded_at ON TelemetryLogs(recorded_at);
+CREATE INDEX idx_vessels_operator_id ON Vessels(operator_id);
+
+CREATE VIEW v_fleet_overview AS
+SELECT 
+    v.vessel_id,
+    v.imo_number,
+    v.vessel_name,
+    v.vessel_type,
+    v.build_year,
+    o.company_name AS operator_name,
+    o.country
+FROM Vessels v
+INNER JOIN Operators o ON v.operator_id = o.operator_id
+WHERE v.is_active = TRUE;

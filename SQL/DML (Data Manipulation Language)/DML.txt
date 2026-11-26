@@ -1,0 +1,67 @@
+USE FleetMonitoringDB;
+
+INSERT INTO Operators (company_name, country, contact_email) VALUES
+('Nordic Offshore AS', 'Norway', 'ops@nordicoffshore.no'),
+('Baltic Marine Logistics', 'Poland', 'support@balticmarine.pl'),
+('North Sea Energy Fleet', 'United Kingdom', 'fleet@northseaenergy.co.uk');
+
+INSERT INTO Vessels (imo_number, vessel_name, vessel_type, build_year, operator_id) VALUES
+('IMO9812345', 'MV Aurora Spirit', 'PSV', 2019, 1),
+('IMO9745612', 'MV Baltic Star', 'AHTS', 2016, 2),
+('IMO9901122', 'MV Viking Wave', 'PSV', 2022, 1),
+('IMO9654321', 'MV Albion Guard', 'Offshore Support', 2014, 3);
+
+INSERT INTO TelemetryLogs (vessel_id, recorded_at, speed_knots, fuel_consumption_lph, engine_status) VALUES
+(1, '2026-11-25 08:00:00', 12.5, 310.50, 'NORMAL'),
+(1, '2026-11-25 12:00:00', 14.2, 365.00, 'NORMAL'),
+(2, '2026-11-25 09:30:00', 10.8, 280.00, 'WARNING'),
+(3, '2026-11-25 10:15:00', 15.0, 390.25, 'NORMAL'),
+(4, '2026-11-25 11:45:00', 6.5,  210.00, 'CRITICAL'),
+(2, '2026-11-26 07:00:00', 11.5, 295.40, 'NORMAL');
+
+UPDATE TelemetryLogs
+SET engine_status = 'NORMAL'
+WHERE log_id = 3;
+
+SELECT vessel_name, imo_number, vessel_type, build_year
+FROM Vessels
+WHERE build_year > 2015
+ORDER BY build_year DESC;
+
+SELECT 
+    v.vessel_name,
+    v.imo_number,
+    v.vessel_type,
+    o.company_name,
+    o.country,
+    o.contact_email
+FROM Vessels v
+INNER JOIN Operators o ON v.operator_id = o.operator_id
+ORDER BY o.company_name ASC;
+
+SELECT 
+    o.company_name AS Armator,
+    v.vessel_name AS Statek,
+    t.recorded_at AS Data_Pomiaru,
+    t.speed_knots AS Predkosc_Wezly,
+    t.fuel_consumption_lph AS Zuzycie_Paliwa_L_H,
+    t.engine_status AS Status_Silnika
+FROM TelemetryLogs t
+INNER JOIN Vessels v ON t.vessel_id = v.vessel_id
+INNER JOIN Operators o ON v.operator_id = o.operator_id
+ORDER BY t.recorded_at DESC;
+
+SELECT * FROM v_fleet_overview;
+
+SELECT 
+    v.vessel_name AS Statek,
+    COUNT(t.log_id) AS Liczba_Pomiarow,
+    ROUND(AVG(t.speed_knots), 2) AS Srednia_Predkosc,
+    ROUND(AVG(t.fuel_consumption_lph), 2) AS Srednie_Zuzycie_Paliwa
+FROM Vessels v
+LEFT JOIN TelemetryLogs t ON v.vessel_id = t.vessel_id
+GROUP BY v.vessel_id, v.vessel_name
+HAVING COUNT(t.log_id) > 0;
+
+DELETE FROM Vessels
+WHERE is_active = FALSE;

@@ -1,0 +1,11 @@
+CREATE USER 'support_engineer'@'localhost' IDENTIFIED BY 'StrongPass_2026!';
+CREATE USER 'data_analyst'@'localhost' IDENTIFIED BY 'AnalystPass_2026!';
+
+GRANT SELECT, INSERT, UPDATE ON FleetMonitoringDB.* TO 'support_engineer'@'localhost';
+GRANT SELECT ON FleetMonitoringDB.* TO 'data_analyst'@'localhost';
+
+REVOKE UPDATE ON FleetMonitoringDB.Operators FROM 'support_engineer'@'localhost';
+
+FLUSH PRIVILEGES;
+SHOW GRANTS FOR 'support_engineer'@'localhost';
+SHOW GRANTS FOR 'data_analyst'@'localhost';
